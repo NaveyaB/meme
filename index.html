@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyBoost - Transform Your Life</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-sun"></i>
+                <span>DailyBoost</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#community" class="nav-link">Community</a>
+                <a href="#daily-tasks" class="nav-link" id="daily-tasks-link" style="display: none">Daily Tasks</a>
+               
+                <a href="#profile" class="nav-link" id="profile-link" style="display: none">Profile</a>
+                <a href="#login" class="nav-link" id="login-link">Login</a>
+                <button class="nav-btn" id="logout-btn" style="display: none">Logout</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Transform Your Life with <span class="gradient-text">Daily Routines</span></h1>
+                <p class="hero-description">Build powerful morning and evening habits that will boost your productivity and well-being</p>
+                <button class="cta-button" onclick="showLogin()">
+                    <i class="fas fa-rocket"></i>
+                    Start Your Journey
+                </button>
+            </div>
+            <div class="hero-animation">
+                <div class="floating-elements">
+                    <div class="element sun"><i class="fas fa-sun"></i></div>
+                    <div class="element moon"><i class="fas fa-moon"></i></div>
+                    <div class="element star"><i class="fas fa-star"></i></div>
+                    <div class="element heart"><i class="fas fa-heart"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!--  -->
+          
+        <!-- Main Timer Section (Only visible when logged in) -->
+        <div class="main-timer-section" id="main-timer-section" style="display: none">
+            <div class="container">
+                <div class="main-timer-card">
+                    <div class="timer-header">
+                        <h2>Focus Timer</h2>
+                        <div class="main-timer-display" id="main-timer-display">00:00</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn-primary" onclick="startMainTimer()">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="btn-secondary" onclick="pauseMainTimer()">
+
+
+        <!-- Routines Section (Only visible when logged in) -->
+        <div class="routines-section" id="routines-section" style="display: none">
+            <div class="container">
+                <h2 class="section-title">Your Daily Routines</h2>
+                
+                <!-- Morning Routines -->
+                <div class="routine-card morning-card">
+                    <div class="routine-header">
+                        <div class="routine-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Morning Routine</h3>
+                        <div class="routine-timer" id="morning-timer">00:00</div>
+                    </div>
+                    <div class="routine-tasks" id="morning-tasks">
+                        <!-- <div class="task-item"> -->
+                            <div class="task-item clickable-task" onclick="openTaskPage('drink-water')">
+
+                            <input type="checkbox" id="morning-1" class="task-checkbox">
+                            <label for="morning-1">Drink a glass of water</label>
+                            <span class="task-time">2 min</span>
+                            </div>
+                        <!-- </div>
+                        <div class="task-item"> -->
+
+                             <i class="fas fa-arrow-right task-arrow"></i>
+                        </div>
+                        <div class="task-item clickable-task" onclick="openTaskPage('meditation')">
+
+                            <input type="checkbox" id="morning-2" class="task-checkbox">
+                            <label for="morning-2">5-minute meditation</label>
+                            <span class="task-time">5 min</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" id="morning-3" class="task-checkbox">
+                            <label for="morning-3">Stretch or light exercise</label>
+                            <span class="task-time">10 min</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" id="morning-4" class="task-checkbox">
+                            <label for="morning-4">Plan your day</label>
+                            <span class="task-time">5 min</span>
+                        </div>
+                    </div>
+                    <div class="routine-controls">
+                        <button class="btn-primary" onclick="startTimer('morning')">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="btn-secondary" onclick="pauseTimer('morning')">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="btn-danger" onclick="resetTimer('morning')">
+                            <i class="fas fa-stop"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Evening Routines -->
+                <div class="routine-card evening-card">
+                    <div class="routine-header">
+                        <div class="routine-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <h3>Evening Routine</h3>
+                        <div class="routine-timer" id="evening-timer">00:00</div>
+                    </div>
+                    <div class="routine-tasks" id="evening-tasks">
+                        <!-- <div class="task-item"> -->
+                             <div class="task-item clickable-task" onclick="openTaskPage('review-day')">
+
+                            <input type="checkbox" id="evening-1" class="task-checkbox">
+                            <label for="evening-1">Review your day</label>
+                            <span class="task-time">5 min</span>
+                            </div>
+                        <!-- </div>
+                        <div class="task-item"> -->
+                            <i class="fas fa-arrow-right task-arrow"></i>
+                        </div>
+                        <div class="task-item clickable-task" onclick="openTaskPage('reading')">
+
+
+
+                            <input type="checkbox" id="evening-2" class="task-checkbox">
+                            <label for="evening-2">Read for 15 minutes</label>
+                            <span class="task-time">15 min</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" id="evening-3" class="task-checkbox">
+                            <label for="evening-3">Prepare for tomorrow</label>
+                            <span class="task-time">5 min</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" id="evening-4" class="task-checkbox">
+                            <label for="evening-4">Gratitude journaling</label>
+                            <span class="task-time">5 min</span>
+                        </div>
+                    </div>
+                    <div class="routine-controls">
+                        <button class="btn-primary" onclick="startTimer('evening')">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="btn-secondary" onclick="pauseTimer('evening')">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="btn-danger" onclick="resetTimer('evening')">
+                            <i class="fas fa-stop"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue your journey</p>
+                </div>
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#register" onclick="showRegister()">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Page -->
+    <section id="register" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Join DailyBoost</h2>
+                    <p>Start your transformation today</p>
+                </div>
+                <form class="auth-form" id="register-form">
+                    <div class="form-group">
+                        <input type="text" id="register-name" placeholder="Full Name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="register-password" placeholder="Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="register-confirm-password" placeholder="Confirm Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <span>Create Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#login" onclick="showLogin()">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile" class="page">
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2 id="profile-name">John Doe</h2>
+                    <p id="profile-email">john@example.com</p>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="days-streak">7</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="completed-tasks">24</div>
+                        <div class="stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="total-time">2.5</div>
+                        <div class="stat-label">Hours Focused</div>
+                    </div>
+                </div>
+                <div class="profile-progress">
+                    <h3>Weekly Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <p>75% of weekly goals completed</p>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-primary" onclick="editProfile()">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn-secondary" onclick="exportData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="about-container">
+            <div class="about-hero">
+                <h1>About DailyBoost</h1>
+                <p>Empowering millions to build life-changing habits</p>
+            </div>
+            <div class="about-content">
+                <div class="about-section">
+                    <div class="about-icon">
+                        <i class="fas fa-target"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To help people build sustainable daily routines that lead to lasting positive change in their lives through scientifically-backed habit formation techniques.</p>
+                </div>
+                <div class="about-section">
+                    <div class="about-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Why It Works</h3>
+                    <p>Our approach combines proven psychological principles with modern technology to create an engaging and effective habit-building experience.</p>
+                </div>
+                <div class="about-section">
+                    <div class="about-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Join Our Community</h3>
+                    <p>Connect with like-minded individuals on their journey to self-improvement. Share progress, get motivated, and celebrate achievements together.</p>
+                </div>
+            </div>
+            <div class="about-features">
+                <h2>Features That Make a Difference</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <h4>Smart Timers</h4>
+                        <p>Focused time tracking for each routine</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Progress Tracking</h4>
+                        <p>Visualize your improvement over time</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Mobile Friendly</h4>
+                        <p>Access your routines anywhere, anytime</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-heart"></i>
+                        <h4>Wellness Focus</h4>
+                        <p>Designed with your mental health in mind</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Page -->
+    <section id="community" class="page">
+        <div class="community-container">
+            <div class="community-header">
+                <h1>Community Hub</h1>
+                <p>Connect, Share, and Grow Together!</p>
+            </div>
+            <!-- Stats Dashboard -->
+            <div class="community-stats">
+                <div class="stat-card coins-card">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+
+
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">Success!</span>
+        </div>
+    </div>
+    </section>
+
+    <script src="script1.js"></script>
+     <script src="server.js"></script>
+</body>
+</html>
